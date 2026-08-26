@@ -458,6 +458,45 @@
     .footer-col-list li a:hover { color: rgba(255,255,255,0.8); }
     .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.05); }
     .footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.25); }
+
+    /* ── TASARIM İMZASI (Web4Medya) ──
+       Rozetin tamamı değil, YALNIZCA marka adı bağlantı. Rozet, içindeki
+       bağlantıya gezinildiğinde :has() ile birlikte kalkıyor.
+       Marka mavisi #0B57D0 bu siyah zeminde donuk kalıyor → --w4-mavi. */
+    .w4 { --w4-mavi: #4D90FF; position: relative; display: flex; justify-content: center; padding: 0; margin-top: 28px; }
+    .w4::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: min(380px, 66%); height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.14), transparent); }
+    .w4-bag { position: relative; overflow: hidden; isolation: isolate;
+      display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 12px 20px;
+      border-radius: 999px; line-height: 1;
+      background: linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease; }
+    .w4-bag:has(.w4-ad:hover), .w4-bag:has(.w4-ad:focus-visible) {
+      transform: translateY(-2px); border-color: rgba(77,144,255,0.45);
+      background: linear-gradient(180deg, rgba(77,144,255,0.14), rgba(255,255,255,0.02));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), 0 10px 26px rgba(11,87,208,0.30); }
+    .w4-bag::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.16) 50%, transparent 60%);
+      transform: translateX(-130%); }
+    .w4-bag:has(.w4-ad:hover)::after { animation: w4Siyrik 0.9s cubic-bezier(0.3,0.7,0.3,1); }
+    @keyframes w4Siyrik { to { transform: translateX(130%); } }
+    .w4-etiket { font-family: var(--f-head); font-size: 0.62rem; font-weight: 800; letter-spacing: 2.5px;
+      text-transform: uppercase; color: rgba(255,255,255,0.38); transition: color 0.35s ease; }
+    .w4-etiket::after { content: ":"; margin-left: 2px; opacity: 0.55; }
+    .w4-bag:has(.w4-ad:hover) .w4-etiket { color: rgba(255,255,255,0.62); }
+    .w4-ad { position: relative; font-family: var(--f-head); font-size: 0.95rem; font-weight: 900;
+      letter-spacing: 0.5px; color: #fff; white-space: nowrap; }
+    .w4-ad:hover, .w4-ad:focus-visible { color: #fff; }
+    .w4-ad:focus-visible { outline: 2px solid var(--w4-mavi); outline-offset: 4px; border-radius: 4px; }
+    .w4-ad::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1.5px; border-radius: 2px;
+      background: linear-gradient(90deg, transparent, var(--w4-mavi), transparent);
+      transform: scaleX(0); transition: transform 0.35s ease; }
+    .w4-ad:hover::after { transform: scaleX(1); }
+    .w4-d { color: var(--w4-mavi); text-shadow: 0 0 14px rgba(77,144,255,0.55); transition: text-shadow 0.35s ease; }
+    .w4-ad:hover .w4-d { text-shadow: 0 0 20px rgba(77,144,255,0.9); }
     .footer-seo { font-size: 0.65rem; color: rgba(255,255,255,0.15); }
 
     /* ── FLOAT BUTTONS ── */
@@ -496,6 +535,9 @@
       .footer-grid { grid-template-columns: 1fr; gap: 36px; }
       .testi-wrap { padding: 40px 24px; }
       .mob-bar { display: flex; }
+      /* sabit alt çubuk imzayı örtmesin */
+      .w4 { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
+      .w4-bag { gap: 8px; padding: 11px 16px; flex-wrap: wrap; justify-content: center; text-align: center; }
       .float-wa { bottom: 76px; }
     }
     @media (max-width: 540px) {
@@ -769,6 +811,16 @@
     <div><div class="footer-col-title">İletişim</div><ul class="footer-col-list"><li><a href="tel:05532977256">📞 0553 297 72 56</a></li><li><a href="https://wa.me/905532977256">💬 WhatsApp</a></li><li>✉️ info@guneshafriyat.com.tr</li><li>📍 İvedik OSB, Yenimahalle, Ankara</li></ul></div>
   </div>
   <div class="footer-bottom"><p class="footer-copy">© 2025 Güneş Hafriyat — Tüm hakları saklıdır.</p><p class="footer-seo">Ankara kiralık bekoloder | Yenimahalle hafriyat | Çankaya hafriyat | drenaj yapılması | altyapı üstyapı | hidrolik kırım | beko noder | indirmesi bindirmesi nakliyesi</p></div>
+  <!-- Web4Medya tasarım imzası. Bağlantı YALNIZCA marka adını sarar;
+       "Web Tasarım:" etiketi <a> dışında kalır — site geneli anahtar
+       kelimeli tasarımcı linki Google'ın link şeması tarifine giriyor. -->
+  <div class="w4">
+    <div class="w4-bag">
+      <span class="w4-etiket">Web Tasarım</span>
+      <a class="w4-ad" href="https://www.web4medya.com/" target="_blank" rel="noopener"
+         title="Web4Medya — web tasarım ve Google Ads">Web<span class="w4-d">4</span>Medya</a>
+    </div>
+  </div>
 </footer>
 
 <div class="mob-bar"><a href="tel:05532977256" class="mb-btn">📞<small>Ara</small></a><a href="https://wa.me/905532977256" class="mb-btn">💬<small>WhatsApp</small></a><a href="#iletisim" class="mb-btn">📍<small>Konum</small></a></div>
